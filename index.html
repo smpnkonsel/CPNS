@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111b3b">
+<title>KW Learning | Simulasi Tryout CPNS Kemendikdasmen 2026</title>
+<meta name="description" content="Simulasi Tryout CPNS Kemendikdasmen 2026. Latihan SKD, SKB Guru, SKB Non-Guru, dan Bahasa Inggris.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f6fc;--surface:#fff;--ink:#17213d;--muted:#667089;--line:#e3e8f3;--blue:#4568f5;--blue-d:#3552d6;--navy:#111b3b;--teal:#55d2c9;--teal-d:#167d76;--shadow:0 16px 45px rgba(24,42,92,.08)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "DM Sans",system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid #9aabff;outline-offset:2px;border-radius:8px}
+.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+
+/* top bar */
+.topline{background:#0b1430;color:#c6d0ed;font-size:12px;padding:8px 0}
+.topline .wrap{display:flex;justify-content:space-between;gap:15px}
+.topline b{color:#fff;letter-spacing:1px}
+
+/* header & navigasi */
+header{background:rgba(255,255,255,.95);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.navbar{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:11px;font:700 19px "Space Grotesk",sans-serif;letter-spacing:-.5px}
+.brandmark{width:40px;height:40px;border-radius:13px;background:linear-gradient(140deg,#4568f5,#7d91ff);color:#fff;display:grid;place-items:center;box-shadow:0 8px 18px #4568f533;font-size:15px}
+.brand small{display:block;font:700 9px "DM Sans";letter-spacing:2px;color:#8b94aa}
+.nav{display:flex;align-items:center;gap:6px}
+.nav a.tab{position:relative;padding:9px 15px;border-radius:10px;font-size:13px;font-weight:700;color:#5d6882;transition:.2s}
+.nav a.tab:hover{background:#f0f3ff;color:var(--blue)}
+.nav a.tab.on{background:#edf0ff;color:var(--blue)}
+.nav a.tab.on:after{content:"";position:absolute;left:15px;right:15px;bottom:-14px;height:3px;border-radius:3px 3px 0 0;background:var(--blue)}
+.nav .btn{margin-left:8px}
+
+/* tombol */
+.btn{border:0;border-radius:11px;padding:12px 18px;font-size:13px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--blue);color:#fff;box-shadow:0 8px 20px #4568f533}
+.btn-primary:hover{background:var(--blue-d)}
+.btn-soft{background:#eef1ff;color:var(--blue);border:1px solid #e0e5ff}
+.btn-light{background:#ffffff14;color:#fff;border:1px solid #ffffff38}
+.btn-light:hover{background:#ffffff24}
+
+/* tampilan per halaman: hanya satu yang tampil */
+.view{display:none;flex:1}
+.view.active{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.view.active{animation:none}html{scroll-behavior:auto}}
+
+/* BERANDA */
+.hero{position:relative;overflow:hidden;background:linear-gradient(118deg,#111b3b 0%,#192c5c 65%,#29427f 100%);color:#fff;padding:60px 0 56px}
+.hero:before{content:"";position:absolute;width:430px;height:430px;border:1px solid #ffffff18;border-radius:50%;right:-90px;top:-260px;box-shadow:0 0 0 55px #ffffff08,0 0 0 110px #ffffff05}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:40px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid #ffffff2b;background:#ffffff12;color:#cbd7fa;border-radius:99px;padding:7px 13px;font-size:11px;font-weight:700;letter-spacing:.6px}
+.pulse{width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 5px #55d2c922}
+.hero h1{font:700 clamp(34px,4.4vw,52px)/1.1 "Space Grotesk",sans-serif;letter-spacing:-1.8px;margin:18px 0 14px;max-width:640px}
+.hero h1 span{color:#72ded7}
+.hero p{color:#c3cde7;font-size:15px;line-height:1.75;max-width:560px;margin:0 0 26px}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap}
+.hero .btn-primary{background:var(--teal);color:#102044;box-shadow:none}
+.hero .btn-primary:hover{background:#6fe0d8}
+.hero-stats{display:flex;gap:30px;margin-top:30px;color:#aebbdc;font-size:12px}
+.hero-stats b{display:block;color:#fff;font:700 19px "Space Grotesk"}
+.hero-art{position:relative;min-height:260px;display:grid;place-items:center}
+.art-card{width:min(100%,370px);background:#fff;color:var(--ink);padding:18px;border-radius:18px;box-shadow:0 25px 60px #07112d66;transform:rotate(1deg)}
+.art-head{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:800}
+.art-avatar{width:30px;height:30px;border-radius:9px;background:#edf0ff;color:var(--blue);display:grid;place-items:center;font-size:11px}
+.art-banner{margin:15px 0;padding:15px;border-radius:13px;background:linear-gradient(120deg,#edf1ff,#e5faf6)}
+.art-banner small{font-size:10px;color:#75819c}
+.art-banner strong{display:block;font:700 18px "Space Grotesk";margin:4px 0}
+.art-banner span{font-size:11px;color:#78839c}
+.art-tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.art-tile{border:1px solid var(--line);border-radius:11px;padding:11px;font-size:12px;font-weight:800}
+.art-tile i{font-style:normal;font-size:18px;display:block;margin-bottom:5px}
+.art-tile small{display:block;color:#7d889f;font-size:10px;font-weight:500}
+.float-note{position:absolute;background:#fff;color:#27365f;border-radius:11px;padding:10px 13px;box-shadow:var(--shadow);font-size:11px;font-weight:800}
+.float-note span{display:block;color:#7d889f;font-size:10px;font-weight:500}
+.float-note.left{left:0;top:24px}.float-note.right{right:0;bottom:20px}
+
+.section{padding:48px 0 64px}
+.section-title{margin-bottom:22px}
+.section-title h2{font:700 25px "Space Grotesk";letter-spacing:-.7px;margin:0 0 4px}
+.section-title p{font-size:14px;color:var(--muted);margin:0;max-width:620px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 5px 20px #1b2c5c06}
+.how{display:flex;gap:14px;align-items:flex-start}
+.how .num{flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:#edf0ff;color:var(--blue);font:700 15px "Space Grotesk";display:grid;place-items:center}
+.how h3{font:700 16px "Space Grotesk";margin:2px 0 4px}
+.how p{margin:0;font-size:13px;color:var(--muted)}
+.cta-band{margin-top:22px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;background:linear-gradient(110deg,#f1f4ff,#e9faf7);border:1px solid #dbe4ff;border-radius:16px;padding:20px 24px}
+.cta-band h3{font:700 18px "Space Grotesk";margin:0 0 2px}
+.cta-band p{margin:0;font-size:13px;color:var(--muted)}
+
+/* PILIHAN TES & KETENTUAN: judul halaman */
+.page-head{background:linear-gradient(118deg,#111b3b,#192c5c 70%,#29427f);color:#fff;padding:34px 0 30px}
+.page-head h1{font:700 clamp(26px,3.4vw,34px)/1.15 "Space Grotesk";letter-spacing:-1px;margin:0 0 6px}
+.page-head p{margin:0;color:#c3cde7;font-size:14px;max-width:620px}
+.page-body{padding:28px 0 64px}
+
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:17px;padding:22px;margin-bottom:16px;box-shadow:0 5px 20px #1b2c5c06}
+.panel-head{display:flex;align-items:flex-start;gap:13px;margin-bottom:16px}
+.panel-icon{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;font-size:20px;flex:0 0 auto}
+.icon-blue{background:#edf0ff}.icon-teal{background:#e6f9f6}.icon-orange{background:#fff3e5}
+.panel h3{font:700 17px "Space Grotesk";margin:0 0 3px}
+.panel-head p{font-size:13px;color:var(--muted);margin:0}
+.skd-card{display:grid;grid-template-columns:1fr auto;align-items:center;gap:20px;border:1px solid #dfe5ff;background:linear-gradient(110deg,#f6f7ff,#fff);border-radius:14px;padding:18px}
+.skd-info h4{font:700 16px "Space Grotesk";margin:0 0 5px}
+.skd-info p{font-size:13px;color:var(--muted);margin:0}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:11px}
+.tag{background:#edf0ff;color:#4a5fb8;border-radius:99px;padding:4px 10px;font-size:11px;font-weight:800}
+.skd-action{min-width:190px}.skd-action .btn{width:100%;padding:14px}
+.segment{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.segment button{border:1px solid var(--line);background:#fff;color:#5e6881;border-radius:12px;padding:15px;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;gap:9px;transition:.2s}
+.segment button:hover{border-color:#b8c4ff}
+.segment button.on{background:#edf0ff;border-color:var(--blue);color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}
+.search-wrap{position:relative;margin:0 0 12px}
+.search-wrap:before{content:"⌕";position:absolute;left:14px;top:8px;color:#8993a8;font-size:22px}
+.search-wrap input{width:100%;border:1px solid var(--line);border-radius:11px;padding:13px 14px 13px 42px;background:#fafbfe;color:var(--ink);outline:none;font-size:14px}
+.search-wrap input:focus{border-color:#9aabff;box-shadow:0 0 0 3px #4568f51a}
+.chips{display:flex;flex-wrap:wrap;gap:8px;max-height:280px;overflow:auto;padding:3px 2px 5px}
+.chip{border:1px solid var(--line);background:#fff;color:#4b5772;border-radius:9px;padding:9px 12px;font-size:12px;font-weight:700;transition:.18s}
+.chip:hover{border-color:#9cafff;color:var(--blue)}
+.chip.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.selected{border:1px solid #dce4ff;background:#f7f8ff;border-radius:13px;padding:16px}
+.selected-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.selected-label{font-size:11px;color:#6f7a95;font-weight:800;letter-spacing:.6px}
+.selected-name{font:700 16px "Space Grotesk";margin-top:2px}
+.selected-actions{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.choice{border:1px solid var(--line);background:#fff;border-radius:11px;padding:14px;text-align:left;color:var(--ink);font-weight:800;font-size:14px;transition:.2s}
+.choice:hover{border-color:#9baeff;box-shadow:0 6px 15px #4568f512;transform:translateY(-2px)}
+.choice small{display:block;color:var(--muted);font-size:12px;font-weight:500;margin-top:3px}
+.choice.primary{background:#edf0ff;border-color:#dbe2ff;color:#3e5bd9}
+.choice.secondary{background:#eaf9f6;border-color:#c9efea;color:var(--teal-d)}
+.hid{display:none!important}
+.note{font-size:12px;color:var(--muted);line-height:1.7;margin:11px 0 0}
+
+/* ketentuan */
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:16px}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:18px}
+.fact small{display:block;font-size:12px;color:var(--muted);font-weight:700;margin-bottom:6px}
+.fact b{display:block;font:700 20px/1.25 "Space Grotesk";letter-spacing:-.4px}
+.fact span{display:block;font-size:12px;color:var(--muted);margin-top:5px}
+.two{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;align-items:start}
+.two .panel{margin-bottom:0}
+.timeline{list-style:none;margin:0;padding:0}
+.timeline li{position:relative;padding:0 0 18px 24px;border-left:2px solid #dfe5ff;margin-left:6px}
+.timeline li:last-child{padding-bottom:0;border-left-color:transparent}
+.timeline li:before{content:"";position:absolute;left:-7px;top:3px;width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid var(--blue)}
+.timeline b{display:block;font-size:14px}
+.timeline span{font-size:13px;color:var(--muted)}
+.table-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:11px 4px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+th{border-top:0;color:#6a7590;font-size:12px;font-weight:700;padding-top:0}
+td:first-child{font-weight:800;color:#34405d;padding-right:14px;white-space:nowrap}
+.note-panel{margin-top:16px;background:#fffaf1;border-color:#f6e3c2}
+.note-panel .note{margin:0;font-size:13px;color:#6f6450}
+
+.footer{background:#0c1531;color:#9eabc9;padding:23px 0;font-size:12px}
+.footer .wrap{display:flex;justify-content:space-between;gap:15px}
+.footer b{color:#fff;letter-spacing:1px}
+
+@media(max-width:860px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-art{max-width:460px;width:100%;margin:5px auto 0}
+  .grid3,.facts{grid-template-columns:1fr}
+  .two{grid-template-columns:1fr}
+  .skd-card{grid-template-columns:1fr}
+  .skd-action{min-width:0}
+}
+@media(max-width:700px){
+  .navbar{flex-wrap:wrap;min-height:0;padding:10px 0 0;gap:8px}
+  .nav{order:3;width:100%;margin:0 -2px;overflow-x:auto;gap:4px;padding:0 0 10px}
+  .nav a.tab{flex:1;text-align:center;white-space:nowrap;padding:10px 8px}
+  .nav a.tab.on:after{display:none}
+  .nav .btn{display:none}
+  .navbar:before{content:none}
+  .brand{font-size:16px}.brandmark{width:36px;height:36px}
+}
+@media(max-width:540px){
+  .wrap{width:calc(100% - 28px)}
+  .topline .wrap{justify-content:center}.topline .wrap span:last-child{display:none}
+  .hero{padding:38px 0 34px}.hero h1{font-size:34px}.hero p{font-size:14px}
+  .hero-stats{gap:18px}.hero-stats b{font-size:16px}
+  .hero-art{min-height:240px}.art-card{max-width:330px}
+  .float-note{font-size:10px;padding:8px 10px}.float-note.left{top:6px;left:4px}.float-note.right{bottom:6px;right:4px}
+  .section{padding:34px 0 48px}
+  .panel{padding:16px}
+  .segment{gap:7px}.segment button{padding:13px 7px;font-size:13px}
+  .selected-actions{grid-template-columns:1fr}
+  .footer .wrap{flex-direction:column}
+}
+</style>
+</head>
+<body>
+<div class="topline"><div class="wrap"><span><b>KW LEARNING</b> &nbsp;·&nbsp; Learn, Explore, Grow</span><span>Ruang latihan dan persiapan seleksi CPNS</span></div></div>
+<header><div class="wrap navbar">
+  <a class="brand" href="#home"><span class="brandmark">KW</span><span>KW LEARNING<small>LEARN · EXPLORE · GROW</small></span></a>
+  <nav class="nav" aria-label="Menu utama">
+    <a class="tab" data-nav="home" href="#home">Beranda</a>
+    <a class="tab" data-nav="pilihan" href="#pilihan">Pilihan Tes</a>
+    <a class="tab" data-nav="ketentuan" href="#ketentuan">Ketentuan</a>
+    <a class="btn btn-soft" href="#pilihan">Mulai Simulasi ↗</a>
+  </nav>
+</div></header>
+
+<!-- ===== BERANDA ===== -->
+<div class="view" id="v-home">
+  <section class="hero"><div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow"><i class="pulse"></i> Ruang simulasi dan persiapan seleksi</div>
+      <h1>Persiapkan dirimu. <span>Raih peluang terbaik.</span></h1>
+      <p>Simulasi Tryout CPNS Kemendikdasmen 2026 untuk membantu latihan menghadapi tahapan SKD dan SKB. Pilih jenis tes, kategori, serta jabatan sesuai kebutuhan latihanmu.</p>
+      <div class="hero-actions"><a class="btn btn-primary" href="#pilihan">Mulai Simulasi <span>→</span></a><a class="btn btn-light" href="#ketentuan">Lihat Ketentuan</a></div>
+      <div class="hero-stats"><div><b>SKD</b>TWK · TIU · TKP</div><div><b>SKB</b>Guru & Non-Guru</div><div><b>CAT</b>Latihan terarah</div></div>
+    </div>
+    <div class="hero-art">
+      <div class="float-note left">✦ Fokus persiapan<span>Latihan selangkah demi selangkah</span></div>
+      <div class="art-card"><div class="art-head"><span>TRYOUT CENTER</span><span class="art-avatar">KW</span></div><div class="art-banner"><small>SIMULASI CPNS 2026</small><strong>Siap hadapi tantangan?</strong><span>Pilih tes dan mulai latihanmu hari ini.</span></div><div class="art-tiles"><div class="art-tile"><i>📝</i>SKD<small>TWK · TIU · TKP</small></div><div class="art-tile"><i>🎓</i>SKB Guru<small>Pedagogik & bidang studi</small></div><div class="art-tile"><i>💼</i>SKB Non-Guru<small>Sesuai jabatan</small></div><div class="art-tile"><i>🌐</i>Bahasa Inggris<small>SKB tambahan guru</small></div></div></div>
+      <div class="float-note right">✓ Belajar terarah<span>Pilih tes sesuai kebutuhan</span></div>
+    </div>
+  </div></section>
+  <section class="section"><div class="wrap">
+    <div class="section-title"><h2>Cara memakai simulasi</h2><p>Tiga langkah singkat dari memilih tes sampai mengerjakan soal.</p></div>
+    <div class="grid3">
+      <div class="card how"><span class="num">1</span><div><h3>Buka Pilihan Tes</h3><p>Mulai dari SKD, atau pilih SKB sesuai kategori Guru atau Non-Guru.</p></div></div>
+      <div class="card how"><span class="num">2</span><div><h3>Tentukan jabatan</h3><p>Cari jabatan yang dilamar, lalu pilih jenis simulasi SKB yang tersedia.</p></div></div>
+      <div class="card how"><span class="num">3</span><div><h3>Kerjakan dalam mode CAT</h3><p>Soal dikerjakan seperti ujian berbasis komputer sesungguhnya.</p></div></div>
+    </div>
+    <div class="cta-band"><div><h3>Siap mulai latihan?</h3><p>Baca juga Ketentuan agar tahu syarat dan jadwal seleksi.</p></div><div class="hero-actions"><a class="btn btn-primary" href="#pilihan">Buka Pilihan Tes →</a><a class="btn btn-soft" href="#ketentuan">Baca Ketentuan</a></div></div>
+  </div></section>
+</div>
+
+<!-- ===== PILIHAN TES ===== -->
+<div class="view" id="v-pilihan">
+  <div class="page-head"><div class="wrap"><h1>Pilihan Tes</h1><p>Pilih tahap seleksi yang ingin dilatih. Materi SKD sama untuk semua jabatan, sedangkan SKB menyesuaikan jabatan.</p></div></div>
+  <main class="page-body"><div class="wrap">
+    <section class="panel">
+      <div class="panel-head"><div class="panel-icon icon-blue">📝</div><div><h3>Tahap 1 · Seleksi Kompetensi Dasar (SKD)</h3><p>Materi SKD sama untuk semua kategori dan jabatan.</p></div></div>
+      <div class="skd-card"><div class="skd-info"><h4>Simulasi SKD</h4><p>Latihan kemampuan wawasan kebangsaan, intelegensia umum, dan karakteristik pribadi.</p><div class="tags"><span class="tag">TWK</span><span class="tag">TIU</span><span class="tag">TKP</span><span class="tag">Mode CAT</span></div></div><div class="skd-action"><button class="btn btn-primary" onclick="start('SKD')">Mulai SKD Sekarang →</button></div></div>
+    </section>
+    <section class="panel">
+      <div class="panel-head"><div class="panel-icon icon-teal">🎯</div><div><h3>Tahap 2 · Seleksi Kompetensi Bidang (SKB)</h3><p>Pilih kategori peserta, kemudian tentukan jabatan yang ingin disimulasikan.</p></div></div>
+      <div class="segment"><button id="bg" onclick="cat('g')">🎓 &nbsp; Guru</button><button id="bn" onclick="cat('n')">💼 &nbsp; Non-Guru</button></div>
+    </section>
+    <section class="panel hid" id="c2">
+      <div class="panel-head"><div class="panel-icon icon-orange">🔎</div><div><h3>Pilih jabatan yang dilamar</h3><p>Gunakan pencarian untuk menemukan jabatan dengan lebih cepat.</p></div></div>
+      <div class="search-wrap"><input id="q" placeholder="Cari nama jabatan atau bidang..." oninput="list()" autocomplete="off" aria-label="Cari jabatan"></div>
+      <div class="chips" id="chips"></div>
+    </section>
+    <section class="panel hid" id="c3">
+      <div class="panel-head"><div class="panel-icon icon-blue">📚</div><div><h3>Pilih jenis simulasi SKB</h3><p>Tentukan jenis tes berdasarkan kategori dan jabatan yang dipilih.</p></div></div>
+      <div class="selected"><div class="selected-top"><div><div class="selected-label">Jabatan terpilih</div><div class="selected-name" id="pick"></div></div><span class="tag">Siap latihan</span></div>
+        <div class="selected-actions"><button class="choice primary" onclick="start('SKB')">SKB CAT <small id="skbs"></small></button><button class="choice secondary hid" id="beng" onclick="start('ENG')">SKB Tambahan: Bahasa Inggris <small>Bobot 15% SKB guru. Praktik mengajar dinilai langsung.</small></button></div>
+        <p class="note" id="err"></p>
+      </div>
+    </section>
+  </div></main>
+</div>
+
+<!-- ===== KETENTUAN ===== -->
+<div class="view" id="v-ketentuan">
+  <div class="page-head"><div class="wrap"><h1>Ketentuan</h1><p>Ringkasan persyaratan, bobot penilaian, dan jadwal seleksi dari pengumuman yang tercantum pada materi tryout.</p></div></div>
+  <section class="page-body"><div class="wrap">
+    <div class="facts">
+      <div class="fact"><small>Usia saat mendaftar</small><b>18 – 35 tahun</b><span>18 tahun 0 bulan 0 hari sampai 35 tahun 0 bulan 0 hari</span></div>
+      <div class="fact"><small>IPK minimal (skala 4,00)</small><b>Guru 3,25 · Non-guru 3,00</b><span>Sesuai kategori jabatan yang dilamar</span></div>
+      <div class="fact"><small>Bobot kelulusan akhir</small><b>SKD 40% : SKB 60%</b><span>Nilai akhir gabungan dua tahap</span></div>
+    </div>
+    <div class="two">
+      <div class="panel">
+        <div class="panel-head"><div class="panel-icon icon-orange">📌</div><div><h3>Ketentuan seleksi</h3><p>Perhatikan persyaratan dan tahapan berikut.</p></div></div>
+        <div class="table-wrap"><table><thead><tr><th>Informasi</th><th>Ketentuan</th></tr></thead><tbody>
+          <tr><td>Bobot SKB guru</td><td>SKB CAT 50% · Praktik mengajar 35% · Bahasa Inggris 15%. Tidak mengikuti salah satu subtes berarti gugur</td></tr>
+          <tr><td>SKB non-guru</td><td>Materi mengikuti ketetapan Panselnas</td></tr>
+          <tr><td>Peserta SKB</td><td>Memenuhi ambang batas SKD, maksimal 3 kali kebutuhan tiap jabatan</td></tr>
+        </tbody></table></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><div class="panel-icon icon-teal">🗓️</div><div><h3>Jadwal seleksi</h3><p>Pendaftaran sampai SKB tambahan.</p></div></div>
+        <ol class="timeline">
+          <li><b>Pendaftaran</b><span>30 November – 21 Desember 2026 di sscasn.bkn.go.id</span></li>
+          <li><b>SKD</b><span>2 – 21 Februari 2027</span></li>
+          <li><b>SKB CAT</b><span>30 Maret – 6 April 2027</span></li>
+          <li><b>SKB tambahan (guru)</b><span>3 – 12 April 2027</span></li>
+        </ol>
+      </div>
+    </div>
+    <div class="panel note-panel"><p class="note">Jadwal dapat berubah; pantau casn.kemendikdasmen.go.id. Pengumuman tidak memuat angka ambang batas SKD (diatur Kepmenpan RB No. 674 Tahun 2026), jadi tryout ini memakai target latihan: TWK 65, TIU 80, TKP 166 pada skala penuh (acuan SKD sebelumnya), dihitung proporsional. Soal di sini hanya contoh pendek; soal dibaca dari folder soal-pedagogik, soal-guru, dan soal-non-guru sehingga bisa Anda tambah atau ubah.</p></div>
+  </div></section>
+</div>
+
+<footer class="footer"><div class="wrap"><span><b>KW LEARNING</b> &nbsp;·&nbsp; Simulasi Tryout CPNS Kemendikdasmen 2026</span><span>Belajar, berlatih, dan berkembang.</span></div></footer>
+<script>
+const PG={TWK:[65,150],TIU:[80,175],TKP:[166,225]};
+const $=id=>document.getElementById(id);
+const G='Agama Islam|PED,Agama Kristen|PED,Agama Katolik|PED,Bahasa Arab|PED,Bahasa Indonesia|BIN,Bahasa Inggris|BIG,Bahasa Mandarin|PED,Bahasa Perancis|PED,Bimbingan Konseling|PED,Biologi|IPA,Ekonomi|PED,Fisika|IPA,Geografi|PED,IPA|IPA,IPS|PED,Kimia|IPA,Koding dan Kecerdasan Artifisial|TI,Matematika|MAT,Penjasorkes|PED,PPKn|PPK,Prakarya dan Kewirausahaan|PED,Sejarah|PED,Seni Budaya|PED,Sosiologi|PED,TIK|TI,Kelas SD|PED,PAUD|PED';
+const N='Analis Hukum Ahli Pertama|HUK,Analis Kebijakan Ahli Pertama|KBJ,Analis Kerja Sama Ahli Pertama|KBJ,Analis Pengelolaan Keuangan APBN Ahli Pertama|KEU,Analis SDM Aparatur Ahli Pertama|KBJ,Arsiparis Ahli Pertama|ARS,Arsiparis Terampil|ARS,Asisten Apoteker Terampil|KES,Asisten Perpustakaan Terampil|ARS,Auditor Ahli Pertama|DAT,Penata Laksana Barang Terampil|KEU,Penerjemah Ahli Pertama|BHS,Pengembang Kurikulum Ahli Pertama|DIK,Pengembang Penilaian Pendidikan Ahli Pertama|DIK,Pengembang Teknologi Pembelajaran Ahli Pertama|TI,Perancang Peraturan Perundang-Undangan Ahli Pertama|HUK,Perencana Ahli Pertama|KBJ,Pranata Hubungan Masyarakat Ahli Pertama|UM,Pranata Hubungan Masyarakat Terampil|UM,Pranata Keuangan APBN Terampil|KEU,Pranata Komputer Ahli Pertama|TI,Pranata Komputer Terampil|TI,Pranata Laboratorium Pendidikan Ahli Pertama|DIK,Pranata Laboratorium Pendidikan Terampil|DIK,Pranata SDM Aparatur Terampil|UM,Pustakawan Ahli Pertama|ARS,Statistisi Ahli Pertama|DAT,Widyabasa Ahli Pertama|BHS,Widyaiswara Ahli Pertama|DIK,Dokumentalis Hukum|HUK,Editor Buku|BHS,Ilustrator Buku|UM,Operator Laboratorium|DIK,Penata Kelola Layanan Kesehatan|KES,Penata Kelola Sistem dan Teknologi Informasi|TI,Penelaah Teknis Kebijakan|KBJ,Pengelola Keprotokolan|UM,Pengelola Layanan Kesehatan|KES,Pengembang Buku Elektronik|TI,Pengolah Data dan Informasi|DAT,Penyuluh Bahasa|BHS,Perevitalisasi Bahasa dan Sastra|BHS';
+// Bank pedagogik per jabatan guru (file soal-pedagogik/skb-ped-<p>.html). Jabatan lain memakai "mapel".
+const PP={'Kelas SD':'sd','PAUD':'paud','Bimbingan Konseling':'bk'};
+const L=s=>s.split(',').map(x=>x.split('|'));
+let ct='',pj=null,m,qs,ans,cur,end,tid;
+function cat(c){ct=c;pj=null;$('bg').classList.toggle('on',c=='g');$('bn').classList.toggle('on',c=='n');$('q').value='';$('c3').classList.add('hid');$('c2').classList.remove('hid');list()}
+function list(){const f=$('q').value.toLowerCase(),b=$('chips');b.innerHTML='';
+L(ct=='g'?G:N).filter(([n])=>n.toLowerCase().includes(f)).forEach(([n,fam])=>{const x=document.createElement('button');x.className='chip'+(pj&&pj.n==n?' on':'');x.textContent=(ct=='g'?'Guru ':'')+n;x.onclick=()=>{pj={n,fam};list();pick()};b.appendChild(x)})}
+function pick(){$('pick').textContent=(ct=='g'?'Guru ':'')+pj.n;$('c3').classList.remove('hid');$('beng').classList.toggle('hid',ct!='g');$('skbs').textContent=ct=='g'?'Pedagogik + bidang studi':'Materi sesuai jabatan';$('err').textContent='';$('c3').scrollIntoView({behavior:'smooth'})}
+const files=k=>k=='SKD'?['skd']:k=='ENG'?['skb-eng']:(ct=='g'?['skb-ped']:[]).concat(pj.fam&&pj.fam!='PED'?['skb-'+pj.fam.toLowerCase()]:[]);
+const parse=t=>[...new DOMParser().parseFromString(t,'text/html').querySelectorAll('article')].map(a=>({s:a.dataset.bagian,t:a.querySelector('h3').textContent.trim(),o:[...a.querySelectorAll('li')].map(l=>l.textContent.trim()),k:a.dataset.skor.split(',').map(Number)}));
+const slug=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+function start(mode){location.href=mode=='SKD'?'skd.html':'skb.html?mode='+mode.toLowerCase()+'&k='+ct+'&f='+slug(pj.n)+'&j='+encodeURIComponent(pj.n)+'&g='+encodeURIComponent(pj.fam)+(ct=='g'?'&p='+(PP[pj.n]||'mapel'):'')}
+/* Navigasi halaman: Beranda / Pilihan Tes / Ketentuan, satu halaman tampil per menu */
+const VIEWS=['home','pilihan','ketentuan'];
+const TITLES={home:'KW Learning | Simulasi Tryout CPNS Kemendikdasmen 2026',pilihan:'Pilihan Tes | KW Learning',ketentuan:'Ketentuan | KW Learning'};
+function show(){
+  let h=location.hash.slice(1);if(!VIEWS.includes(h))h='home';
+  VIEWS.forEach(v=>$('v-'+v).classList.toggle('active',v==h));
+  document.querySelectorAll('[data-nav]').forEach(a=>{const on=a.dataset.nav==h;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+  document.title=TITLES[h];
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',show);
+show();
+</script>
+</body>
+</html>
